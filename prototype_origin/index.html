@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRM 客户跟进原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">CRM Prototype</p>
+          <h1>客户跟进中心</h1>
+          <p class="brand-copy">
+            面试演示版，覆盖客户列表、详情页、跟进录入、历史追溯和 KPI
+            指标预览。
+          </p>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>客户列表</h2>
+            <span id="customerCount" class="badge"></span>
+          </div>
+          <div id="customerList" class="customer-list"></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="hero-card">
+          <div>
+            <p class="eyebrow">Customer Detail</p>
+            <h2 id="customerName">-</h2>
+            <p id="customerMeta" class="muted"></p>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-label">最近跟进</span>
+              <strong id="latestFollowUp">暂无</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">本月跟进数</span>
+              <strong id="monthlyCount">0</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">下次跟进</span>
+              <strong id="nextFollowUp">未安排</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>新增跟进记录</h2>
+              <span class="hint">支持持续追加，自动沉淀历史</span>
+            </div>
+            <form id="followUpForm" class="follow-form">
+              <label>
+                <span>跟进类型</span>
+                <select name="type" required>
+                  <option value="电话沟通">电话沟通</option>
+                  <option value="线上会议">线上会议</option>
+                  <option value="上门拜访">上门拜访</option>
+                  <option value="微信沟通">微信沟通</option>
+                  <option value="邮件往来">邮件往来</option>
+                  <option value="其他">其他</option>
+                </select>
+              </label>
+              <label>
+                <span>跟进时间</span>
+                <input name="time" type="datetime-local" required />
+              </label>
+              <label>
+                <span>跟进状态</span>
+                <select name="status" required>
+                  <option value="进行中">进行中</option>
+                  <option value="已完成">已完成</option>
+                  <option value="待回复">待回复</option>
+                  <option value="已搁置">已搁置</option>
+                </select>
+              </label>
+              <label>
+                <span>跟进人</span>
+                <input name="salesperson" type="text" required />
+              </label>
+              <label class="full-width">
+                <span>沟通内容摘要</span>
+                <textarea
+                  name="content"
+                  rows="4"
+                  placeholder="例如：确认预算审批流程，客户倾向下周推进内部评估。"
+                  required
+                ></textarea>
+              </label>
+              <label class="full-width">
+                <span>跟进结果</span>
+                <input
+                  name="result"
+                  type="text"
+                  placeholder="例如：客户确认 4 月初安排下一次会议"
+                />
+              </label>
+              <label>
+                <span>下次跟进时间</span>
+                <input name="nextTime" type="datetime-local" />
+              </label>
+              <div class="form-actions">
+                <button type="submit">保存跟进记录</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>销售 KPI 预览</h2>
+              <span class="hint">基于跟进记录实时统计</span>
+            </div>
+            <div id="kpiBoard" class="kpi-board"></div>
+          </div>
+        </section>
+
+        <section class="panel timeline-panel">
+          <div class="panel-head">
+            <h2>历史跟进时间线</h2>
+            <span id="timelineHint" class="hint"></span>
+          </div>
+          <div id="timeline" class="timeline"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

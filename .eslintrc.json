@@ -1,0 +1,9 @@
+{
+  "root": true,
+  "ignorePatterns": [
+    "frontend/.next",
+    "backend/dist",
+    "node_modules"
+  ]
+}
+

@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  SALES
+  MANAGER
+  ADMIN
+}
+
+enum FollowUpType {
+  CALL
+  MEETING
+  VISIT
+  WECHAT
+  EMAIL
+  OTHER
+}
+
+enum FollowUpStatus {
+  IN_PROGRESS
+  COMPLETED
+  WAITING
+  ON_HOLD
+}
+
+enum StageImpact {
+  ADVANCED
+  STABLE
+  AT_RISK
+}
+
+model User {
+  id        String     @id @default(uuid())
+  name      String
+  email     String?    @unique
+  role      UserRole
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  customers Customer[] @relation("CustomerOwner")
+  followUps FollowUp[]
+}
+
+model Customer {
+  id           String     @id @default(uuid())
+  name         String
+  industry     String?
+  contactName  String?
+  contactPhone String?
+  contactEmail String?
+  address      String?
+  stage        String?
+  ownerId      String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  owner        User       @relation("CustomerOwner", fields: [ownerId], references: [id])
+  followUps    FollowUp[]
+
+  @@index([ownerId])
+  @@index([stage])
+}
+
+model FollowUp {
+  id               String         @id @default(uuid())
+  customerId       String
+  salespersonId    String
+  type             FollowUpType
+  status           FollowUpStatus
+  stageImpact      StageImpact    @default(STABLE)
+  followUpTime     DateTime
+  content          String
+  resultSummary    String?
+  nextFollowUpTime DateTime?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  customer         Customer       @relation(fields: [customerId], references: [id])
+  salesperson      User           @relation(fields: [salespersonId], references: [id])
+
+  @@index([customerId, followUpTime(sort: Desc)])
+  @@index([salespersonId, followUpTime(sort: Desc)])
+  @@index([nextFollowUpTime])
+}
+

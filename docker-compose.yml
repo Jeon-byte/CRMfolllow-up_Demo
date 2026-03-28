@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: crm-follow-up-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: crm_follow_up
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - crm_follow_up_pgdata:/var/lib/postgresql/data
+
+volumes:
+  crm_follow_up_pgdata:
