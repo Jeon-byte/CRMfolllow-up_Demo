@@ -14,6 +14,7 @@
 ## Demo Preview
 
 ![CRM Follow-up Demo](./show/demo-preview.gif)
+-完整演示视频地址：(./show/demo.mp4)
 
 ## Core Features
 
